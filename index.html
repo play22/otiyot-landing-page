@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>אותיות - משחק מילים בעברית | חינם לאנדרואיד</title>
+  <meta name="description" content="אותיות – משחק מילים בעברית חינמי לאנדרואיד. מאות שלבים חכמים, רמזים ואתגר יומיומי. הורידו עכשיו מגוגל פליי!">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <meta property="og:title" content="אותיות - משחק מילים בעברית">
+  <meta property="og:description" content="משחק מילים בעברית עם שלבים חכמים, רמזים ואתגר יומיומי. הורד עכשיו בחינם!">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/feature.png">
+  <meta property="og:locale" content="he_IL">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "אותיות - משחק מילים בעברית",
+    "operatingSystem": "ANDROID",
+    "applicationCategory": "GameApplication",
+    "inLanguage": "he",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "ILS" },
+    "author": { "@type": "Organization", "name": "Lior Games", "email": "liorkoshergames@gmail.com" }
+  }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', 'Arial Hebrew', Arial, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: #fff;
+      min-height: 100vh;
+      direction: rtl;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px 40px;
+    }
+
+    .game-icon {
+      width: 128px;
+      height: 128px;
+      border-radius: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 32px rgba(233, 69, 96, 0.4);
+    }
+
+    h1 {
+      font-size: 2.4em;
+      font-weight: 800;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #fff 0%, #e0c3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 1.15em;
+      color: #a0aec0;
+      margin-bottom: 32px;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: linear-gradient(135deg, #00c851 0%, #007e33 100%);
+      color: #fff;
+      text-decoration: none;
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-size: 1.1em;
+      font-weight: 700;
+      box-shadow: 0 6px 24px rgba(0, 200, 81, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.5px;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(0, 200, 81, 0.5);
+    }
+
+    .badge-row {
+      margin-top: 32px;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 50px;
+      padding: 8px 20px;
+      font-size: 0.85em;
+      color: #a0aec0;
+    }
+
+    .features {
+      max-width: 800px;
+      margin: 60px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      font-size: 2.4em;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .feature-card h3 {
+      font-size: 1.1em;
+      margin-bottom: 8px;
+      color: #e2e8f0;
+    }
+
+    .feature-card p {
+      font-size: 0.9em;
+      color: #a0aec0;
+      line-height: 1.5;
+    }
+
+    .description-section {
+      max-width: 680px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .description-section h2,
+    .screenshots-section h2,
+    .howto-section h2,
+    .faq-section h2 {
+      font-size: 1.6em;
+      margin-bottom: 24px;
+      color: #e2e8f0;
+    }
+
+    .description-section p {
+      font-size: 1em;
+      color: #a0aec0;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .screenshots-section {
+      text-align: center;
+      padding: 0 20px 60px;
+    }
+
+    .screenshots-row {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .screenshot {
+      width: 220px;
+      border-radius: 20px;
+      border: 2px solid rgba(255,255,255,0.12);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+      transition: transform 0.25s;
+    }
+
+    .screenshot:hover {
+      transform: scale(1.04);
+    }
+
+    .howto-section {
+      max-width: 680px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .steps {
+      display: grid;
+      gap: 14px;
+      text-align: right;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e94560 0%, #f5a623 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.05em;
+    }
+
+    .step p {
+      color: #cbd5e0;
+      font-size: 0.95em;
+      line-height: 1.5;
+    }
+
+    .faq-section {
+      max-width: 680px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .faq-item {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      text-align: right;
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      padding: 16px 20px;
+      font-weight: 700;
+      color: #e2e8f0;
+      list-style: none;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::before {
+      content: '+';
+      margin-left: 12px;
+      color: #f5a623;
+      font-weight: 800;
+    }
+
+    .faq-item[open] summary::before { content: '−'; }
+
+    .faq-item p {
+      padding: 0 20px 16px;
+      color: #a0aec0;
+      font-size: 0.95em;
+      line-height: 1.6;
+    }
+
+    .bottom-cta {
+      text-align: center;
+      padding: 20px 20px 70px;
+    }
+
+    .bottom-cta h2 {
+      font-size: 1.5em;
+      margin-bottom: 24px;
+      color: #e2e8f0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: #4a5568;
+      font-size: 0.85em;
+    }
+
+    footer a {
+      color: #718096;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #a0aec0;
+    }
+
+    @media (max-width: 520px) {
+      h1 { font-size: 2em; }
+      .screenshot { width: 46%; min-width: 150px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img class="game-icon" src="assets/icon.png" alt="אייקון המשחק אותיות">
+    <h1>אותיות</h1>
+    <p class="subtitle">משחק מילים בעברית</p>
+
+    <a class="cta-button" href="https://play.google.com/store/apps/details?id=com.liorkoshergames.wordcross2026" target="_blank" rel="noopener">
+      🎮 הורד בחינם עכשיו
+    </a>
+
+    <div class="badge-row">
+      <span class="badge">📱 אנדרואיד</span>
+      <span class="badge">🆓 חינמי</span>
+      <span class="badge">🇮🇱 עברית</span>
+      <span class="badge">🧠 חשיבה</span>
+    </div>
+  </header>
+
+  <section class="features">
+    <div class="feature-card">
+      <span class="feature-icon">📖</span>
+      <h3>מילים בעברית</h3>
+      <p>מאות שלבים עם מילים מהשפה העברית — מתאים לכל הגילאים</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🧩</span>
+      <h3>שלבים קצרים</h3>
+      <p>שלבים קצרים ומהנים שאפשר לשחק בכל מקום ובכל זמן</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">💡</span>
+      <h3>רמזים חכמים</h3>
+      <p>תקועים? אין בעיה — רמזים חכמים עוזרים להתקדם</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🏆</span>
+      <h3>אתגר יומיומי</h3>
+      <p>אתגר יומי חדש כל יום — כמה מהר תפתרו אותו?</p>
+    </div>
+  </section>
+
+  <section class="screenshots-section">
+    <h2>תמונות מהמשחק</h2>
+    <div class="screenshots-row">
+      <img class="screenshot" src="assets/screen1.png" alt="מסך ראשי - אותיות" loading="lazy">
+      <img class="screenshot" src="assets/screen2.png" alt="מסך משחק - חיבור אותיות למילים" loading="lazy">
+      <img class="screenshot" src="assets/screen3.png" alt="רמזים חכמים במשחק" loading="lazy">
+    </div>
+  </section>
+
+  <section class="howto-section">
+    <h2>איך משחקים?</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <p>מחליקים את האצבע בין האותיות שבגלגל כדי לחבר מילה</p>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <p>כל מילה נכונה נכנסת לתשבץ — מוצאים את כל המילים כדי לעבור שלב</p>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <p>נתקעתם? משתמשים ברמז חכם שחושף אות או מילה</p>
+      </div>
+      <div class="step">
+        <span class="step-num">4</span>
+        <p>אוספים מטבעות, פותרים את האתגר היומי ומתקדמים בין מאות שלבים</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="description-section">
+    <h2>על המשחק</h2>
+    <p>
+      אותיות הוא משחק מילים בעברית שנבנה לאוהבי חידות, חשיבה ושפה.
+    </p>
+    <p>
+      פתרו שלבים, חשפו מילים חדשות, השתמשו ברמזים חכמים ותתקדמו בין מסכים מאתגרים ומספקים.
+    </p>
+    <p>
+      אם אתם אוהבים משחקי חשיבה בעברית, זה המקום להתחיל לשחק.
+    </p>
+  </section>
+
+  <section class="faq-section">
+    <h2>שאלות נפוצות</h2>
+    <details class="faq-item">
+      <summary>האם המשחק באמת חינמי?</summary>
+      <p>כן! המשחק חינמי לחלוטין להורדה ולמשחק. יש בו פרסומות ואפשרות לרכישות בתוך האפליקציה למי שרוצה.</p>
+    </details>
+    <details class="faq-item">
+      <summary>האם צריך חיבור לאינטרנט?</summary>
+      <p>אפשר לשחק גם בלי חיבור לאינטרנט. חלק מהתכונות, כמו פרסומות ואתגר יומי, דורשות חיבור.</p>
+    </details>
+    <details class="faq-item">
+      <summary>לאיזה גילאים המשחק מתאים?</summary>
+      <p>המשחק מתאים לכל הגילאים — מילדים שלומדים עברית ועד מבוגרים שאוהבים אתגרי מילים.</p>
+    </details>
+    <details class="faq-item">
+      <summary>איך יוצרים קשר?</summary>
+      <p>נשמח לשמוע מכם! כתבו לנו למייל: <a href="mailto:liorkoshergames@gmail.com" style="color:#f5a623">liorkoshergames@gmail.com</a></p>
+    </details>
+  </section>
+
+  <section class="bottom-cta">
+    <h2>מוכנים לשחק?</h2>
+    <a class="cta-button" href="https://play.google.com/store/apps/details?id=com.liorkoshergames.wordcross2026" target="_blank" rel="noopener">
+      🎮 הורד עכשיו מ-Google Play
+    </a>
+  </section>
+
+  <footer>
+    <p>פותח על ידי <a href="mailto:liorkoshergames@gmail.com">Lior Games</a> &nbsp;|&nbsp;
+    <a href="privacy.html">מדיניות פרטיות</a> &nbsp;|&nbsp;
+    <a href="terms.html">תנאי שימוש</a> &nbsp;|&nbsp;
+    <a href="https://play.google.com/store/apps/details?id=com.liorkoshergames.wordcross2026">Google Play</a></p>
+    <p style="margin-top: 12px;">© 2026 Lior Games. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
